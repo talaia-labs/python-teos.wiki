@@ -129,5 +129,5 @@ And you should be good to go. Run the script and it will create the transaction 
 python create_txs.py
 ```
 
-*Notice that the created transaction s are not actual lightning `commitment` and `penalty` transactions, but a pair or regular parent and child transactions. However, this won't matter for the sake of the test, since once the appointment is added broadcasting the parent will trigger the tower response.
+*Notice that the created transactions are not actual lightning `commitment` and `penalty` transactions, but a pair or regular parent and child transactions. However, this won't matter for the sake of the test, since once the appointment is added broadcasting the parent will trigger the tower response.
 
