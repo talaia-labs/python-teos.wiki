@@ -1,4 +1,4 @@
-This documents defines how to create ``commitment`` and ``penalty`` transactions in Bitcoin testnet3 to add to the ``appointment_data.json`` that will be used to send an appointment to `the eye of satoshi` 😄.
+This documents defines how to create ``commitment`` and ``penalty`` transactions* in Bitcoin testnet3 to add to the ``appointment_data.json`` that will be used to send an appointment to `the eye of satoshi` 😄.
 
 We assume that you've already been able to send a dummy appointment (meaning that you've successfully installed `teos_cli` and run over the examples).
 
@@ -128,4 +128,6 @@ And you should be good to go. Run the script and it will create the transaction 
 ```
 python create_txs.py
 ```
+
+*Notice that the created transaction s are not actual lightning `commitment` and `penalty` transactions, but a pair or regular parent and child transactions. However, this won't matter for the sake of the test, since once the appointment is added broadcasting the parent will trigger the tower response.
 
