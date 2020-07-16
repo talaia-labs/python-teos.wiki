@@ -36,12 +36,12 @@ def setup_node(bitcoin_cli):
             if "Loading wallet..." in str(e):
                 sleep(1)
 
-    # This method will create a new address a mine bitcoin so the node can be used for testing
+    # This method will create a new address and mine bitcoin so the node can be used for testing
     bitcoin_cli.generatetoaddress(101, new_addr)
 
 
 def create_commitment_tx(bitcoin_cli, utxo, destination=None, fee=Decimal(1 / pow(10, 5))):
-    # We will set the recipient to ourselves is destination is None
+    # We will set the recipient to ourselves if destination is None
     if destination is None:
         destination = utxo.get("address")
 
@@ -58,7 +58,7 @@ def create_commitment_tx(bitcoin_cli, utxo, destination=None, fee=Decimal(1 / po
 
 
 def create_penalty_tx(bitcoin_cli, decoded_commitment_tx, destination=None, fee=Decimal(1 / pow(10, 5))):
-    # We will set the recipient to ourselves is destination is None
+    # We will set the recipient to ourselves if destination is None
     if destination is None:
         destination = decoded_commitment_tx.get("vout")[0].get("scriptPubKey").get("addresses")[0]
 
@@ -86,7 +86,7 @@ def create_txs(bitcoin_cli):
     utxos = bitcoin_cli.listunspent()
 
     if len(utxos) == 0:
-        raise ValueError("There're no UTXOs.")
+        raise ValueError("There are no UTXOs.")
 
     utxo = utxos.pop(0)
     while utxo.get("amount") < Decimal(2 / pow(10, 5)):
