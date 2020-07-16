@@ -1,7 +1,7 @@
 
 We assume that you already have both `bitcoind` and `teosd` correctly running on regtest (Bitcoin's local test network).
 
-In this walkthrough, we will create dummy ``commitment`` and ``penalty`` transactions that will be used to send an appointment to `the eye of satoshi`, and then cause a breach to observe the response.].
+In this walkthrough, we will create dummy ``commitment`` and ``penalty`` transactions that will be used to send an appointment to TEOS, and then cause a breach to observe the response.
 
 Here we assume that `bitcoin-cli` is in your PATH folder; if not, you will have to adjust the commands accordingly to fully specify the path.
 
@@ -11,7 +11,7 @@ When you run the `teosd`, you will get in the shell (or in the logs if you start
 16/07/2020 08:02:11 [Daemon] tower_id = 03ef3b8aaa7304f741880550a1c0ee9243d62569ffc168926b5989b17c8234149f
 ```
 
-Your tower's id, of course, will look different. Make sure to take note of it as you will need it later. We will refer to it as `<tower_id>`.
+Your tower's id, of course, will look different. Make sure to take note of it as you will need it later. We will refer to it as `<tower_id>` in commands.
 
 ## Creating a new address and get some coins
 
@@ -21,7 +21,7 @@ We need to make sure that we have an address with some coins. We can generate a 
 bitcoin-cli getnewaddress
 ```
 
-That will output a new address for you, for example `bcrt1qgkpsz5vwwjmxgkrjtz7rqm2pfp60vmwqzqlxve`. We will call this `<my_address>` from now on. In order to make sure that there the address contains spendable coins, we can run the following command (where you will replace the address with your own)that will cause bitcoind to mine 101 blocks:
+That will output a new address for you, for example `bcrt1qgkpsz5vwwjmxgkrjtz7rqm2pfp60vmwqzqlxve`. We will call this `<my_address>` from now on. In order to make sure that there the address contains spendable coins, we can run the following command (where you will replace the address with your own) that will cause bitcoind to mine 101 blocks:
 
 ```
 bitcoin-cli generatetoaddress 101 <my_address>
@@ -33,7 +33,7 @@ We need to generate more than 100 blocks as freshly mined coins are only spendab
 bitcoin-cli getbalance
 ```
 
-If you started with a new regtest instance, the output should be `50.00000000`. For this test, all it matters is that the balance is not 0.
+If you started with a fresh regtest instance of `bitcoind`, the output should be `50.00000000`. For this test, all it matters is that the balance is not 0.
 
 ## Create transaction 
 
