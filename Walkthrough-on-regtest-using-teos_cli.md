@@ -106,16 +106,22 @@ if __name__ == "__main__":
     rpc_port = 18443
 
     bitcoin_cli = AuthServiceProxy("http://%s:%s@%s:%d" % (rpc_user, rpc_pass, rpc_host, rpc_port))
+
+    # Make sure bitcoind is running and rpc_user / rpc_pass are correct
+    try:
+        bitcoin_cli.help()
+    except ConnectionRefusedError:
+        exit(
+            'Cannot connect to bitcoind. Is bitcoind running? If so, is your rpc_user = "{}" and your rpc_pass = "{}". '
+            "Change them on this script if not.".format(rpc_user, rpc_pass)
+        )
+
     setup_node(bitcoin_cli)
     commitment_tx, commitment_txid, penalty_tx = create_txs(bitcoin_cli)
 
-    appointment_data = {
-        "tx_id": commitment_txid,
-        "tx": penalty_tx,
-        "to_self_delay": 20
-    }
+    appointment_data = {"tx_id": commitment_txid, "tx": penalty_tx, "to_self_delay": 20}
 
-    with open('dummy_appointment_data.json', 'w') as fp:
+    with open("dummy_appointment_data.json", "w") as fp:
         json.dump(appointment_data, fp)
 
     print("Appointment data (saved to dummy_appointment_data.json):")
