@@ -13,31 +13,9 @@ When you run the `teosd`, you will get in the shell (or in the logs if you start
 
 Your tower's id, of course, will look different. Make sure to take note of it as you will need it later. We will refer to it as `<tower_id>` in commands.
 
-## Creating a new address and get some coins
-
-We need to make sure that we have an address with some coins. We can generate a new address as follows:
-
-```
-bitcoin-cli getnewaddress
-```
-
-That will output a new address for you, for example `bcrt1qgkpsz5vwwjmxgkrjtz7rqm2pfp60vmwqzqlxve`. We will call this `<my_address>` from now on. In order to make sure that there the address contains spendable coins, we can run the following command (where you will replace the address with your own) that will cause bitcoind to mine 101 blocks:
-
-```
-bitcoin-cli generatetoaddress 101 <my_address>
-```
-
-We need to generate more than 100 blocks as freshly mined coins are only spendable after 100 blocks. We can check the available balance as follows:
-
-```
-bitcoin-cli getbalance
-```
-
-If you started with a fresh regtest instance of `bitcoind`, the output should be `50.00000000`. For this test, all it matters is that the balance is not 0.
-
 ## Create transaction 
 
-Now it's time for the fun part. Get this Python script and save it as `create_txs.py` or whatever name you like.
+Get this Python script and save it as `create_txs.py` or whatever name you like.
 
 ``` python
 import json
@@ -163,10 +141,10 @@ The script will output to the shell the json of a valid appointment data, and th
 
 ```
 Appointment data (saved to dummy_appointment_data.json):
-{"tx_id": "a8871e1a03533d6bc5b96ffe9f22a850b134685ce51c5e97fdd20ee79215a07c", "tx": "020000000001017ca01592e70ed2fd975e1ce55c6834b150a8229ffe6fb9c56b3d53031a1e87a80000000000ffffffff0130ea052a01000000160014458301518e74b664587258bc306d414874f66dc002473044022001240cd80c3aef5a42059ded70b7e41534f1dc34a546ef63d81108b2c734e21802203d42adbdb9a3e14d32a24964fe21f7fd43644f696c0d3c46381b76dc661441f20121035dbe1504fc8bcad68eda6e44071b6167fc136abbc2a2464cbe9be68404af371f00000000", "to_self_delay": 20}
+{"tx_id": "aa1f4f29cbfc63e08017f9040f6a971e712dbd9857a9603ddbd3774cd9b10327", "tx": "020000000001012703b1d94c77d3db3d60a95798bd2d711e976a0f04f91780e063fccb294f1faa0000000000ffffffff0130ea052a010000001600147f88b794a9df3526a0f6f8a2b43871623ecccf3f02473044022042f9f0462c269546a7df89aca94695f4728a57161d6acc8f80a2b1d94731257f02207d84cd445e782a200d7f4b4213528e56a3dd166d75aeeaf043fcfa61aea3049a012102506698a897c2ed3d63e0e670209fd525b2ae701afdc73a206e330f279e8fd1dc00000000", "to_self_delay": 20}
 
 Commitment tx (to be used to trigger a breach):
-020000000001010085082aca154c162bd1a4aca11df04068dd901dd4b587b092d312ecb5c249ec0000000000ffffffff0118ee052a01000000160014458301518e74b664587258bc306d414874f66dc0024730440220025062e578b12685f3f19a5451d2d88286ab74eb77696c1956c3de0b2d371247022075016410889469b64639702bd21b85b4e4d9354d6725b3c924180621fa6f47200121035dbe1504fc8bcad68eda6e44071b6167fc136abbc2a2464cbe9be68404af371f00000000
+02000000000101a08658ed4c9ebc54c1e5f55054b9ae8fea46768dae42214d4c9d73efc099ecb90000000000ffffffff0118ee052a010000001600147f88b794a9df3526a0f6f8a2b43871623ecccf3f0247304402200b0005686c304b7796811a6a05c0fae7f5445f7754906d0228d071cd28b5b05f0220248ea4cadc9cdd2e1601adb3956dc453bd74ff335eab793c688d2b4d8abf8773012102506698a897c2ed3d63e0e670209fd525b2ae701afdc73a206e330f279e8fd1dc00000000
 ```
 
 Of course, yours will look different.
@@ -209,26 +187,28 @@ python -m cli.teos_cli add_appointment -f ./dummy_appointment_data.json
 The `-f` flag specifies that the appointment is stored in the specified file; alternatively, you can remove the `-f` flag and pass the json-encoded appointment data directly in the shell. The output will be similar this:
 
 ```
-16/07/2020 10:02:27 [Client] Sending appointment to the Eye of Satoshi
-16/07/2020 10:02:27 [Client] Appointment accepted and signed by the Eye of Satoshi
-16/07/2020 10:02:27 [Client] Remaining slots: 99
-16/07/2020 10:02:27 [Client] Start block: 202
-16/07/2020 10:02:27 [Client] Appointment saved at /home/user/.teos_cli/appointment_receipts/appointment-1594893747-a8871e1a03533d6bc5b96ffe9f22a850-25fb8a8fb35c410eabec1a567e66584a.json
+16/07/2020 10:35:45 [Client] Sending appointment to the Eye of Satoshi
+16/07/2020 10:35:45 [Client] Appointment accepted and signed by the Eye of Satoshi
+16/07/2020 10:35:45 [Client] Remaining slots: 99
+16/07/2020 10:35:45 [Client] Start block: 101
+16/07/2020 10:35:45 [Client] Appointment saved at /home/user/.teos_cli/appointment_receipts/appointment-1594895745-aa1f4f29cbfc63e08017f9040f6a971e-7a692be412684cfeaf1add99a1758cfb.json
 
 ```
 
 If might be interesting to look inside the appointment receipt:
 
 ```
-{"appointment": {"locator": "a8871e1a03533d6bc5b96ffe9f22a850", "encrypted_blob": "9c258f300879aa4bbb16354a1701df3db7e1787d20e7836adab8e530b1bdc39d62e06f8b4a2854a0e7c047523643d93396e43e79c435e423abc4af6e3d5b7066717cd3d76590a5040464301f36a1e76594c3133fed97eed2df9b36b34e39d23c29b6a65eb6602136ba4cb62ca8f4c65fcfca47fc98b44135e5d0788621ed7c50f6bf3661cbb1db0d141a9aea5df2be61fad69dfae76d96d5bb307689d73a259976d2f859bcd7845f27204151a42cf521ec591240a61959970865ae64a95fe592e84ba98f286b266cf28fcd6873633c", "to_self_delay": 20}, "start_block": 202, "signature": "rdkzs19k1mfp3uhyq693rmbcimwk3ggeod8wud7xm11rissydk3xc8k9wxgcugpcyfg1jk16d4xbabbt17xi8yysomzumzwxufztustb"}
+{"appointment": {"locator": "aa1f4f29cbfc63e08017f9040f6a971e", "encrypted_blob": "588a9759f1ed082b4f998c34936ad4ee927b0f87411a800f94ea4c730be3eca29df0dbfb9a70f756498403e09e874bd80d3b69e7f7e8d6d951901b41440b901df3e52ab23997c58799382b6eadbc883e8300eeccbb160ee4c0e6cab2a37d43082f6e7a6ffe18713b065ebd6e74244c9fe2a922b6a3b6afa09556d92c2ca1a53a31b6a3a6c2e219ba262d7c6c61ccaf7a610748c6720df93f8f9f8c9cc2c3b3139b64ed1799807450c83d9e1528f9446eeb92ffb0c7ee39e740997af235465d9475a23e92fbcdfba32ac2b556dde3be", "to_self_delay": 20}, "start_block": 101, "signature": "d66eij4yz3qhempn346ck1hxn3saom7xq41y9tms7kai3b7zx4pbatqpgp34jucxs6gy9fjn9ern43sjquye8i7p39es1bfc9fyzhhab"}
 ```
 
 Notice that the request is signed by the tower (and `teos_cli` does indeed verify that the signature is valid).
 You can later request to the tower information about an appointment by using its the `get_appointment` command and the appointment's `locator`:
 
 ```
-python -m cli.teos_cli get_appointment a8871e1a03533d6bc5b96ffe9f22a850
+python -m cli.teos_cli get_appointment aa1f4f29cbfc63e08017f9040f6a971e
 ```
+
+This will return the same information shown above, together with the `status` of the appointment that is now `being_watched`.
 
 ### Triggering a breach and watching the response
 
@@ -240,7 +220,13 @@ bitcoin-cli sendrawtransaction <commitment_tx>
 
 `bitcoind` will reply with a single line containing the 32 bytes (64 hexadecimal digits) of the transaction id that we just sent, which is now in the mempool.
 
-The transaction will never be confirmed until a block is mined, therefore let's run the following command
+The transaction will never be confirmed until a block is mined. We need a valid address to use the `generatetoaddress` command, so let's generate one:
+
+```
+bitcoin-cli getnewaddress
+```
+
+We will get one line, for example `bcrt1q64t54uhukp40y8zznu6jc3w5d7jzshlzf7kxer`, that we will refer to as `<my_address>` below. Let's then run the following command to generate a block:
 ```
 bitcoin-cli generatetoaddress 1 <my_address>
 ```
@@ -248,22 +234,22 @@ bitcoin-cli generatetoaddress 1 <my_address>
 The new block should be received by TEOS, that should detect the breach and send its response transaction. We can see it from the logs:
 
 ```
-16/07/2020 10:06:05 [ChainMonitor] New block received via zmq  (block_hash=7403b1d108ab3cf59b4786daa2d2bb80abbc782d26240325dde0dba7046d85cf)
-16/07/2020 10:06:05 [Watcher] New block received  (block_hash=7403b1d108ab3cf59b4786daa2d2bb80abbc782d26240325dde0dba7046d85cf, prev_block_hash=223bc920b1342ee6053dbc576236af0e24479cbbbc4804124076f82bf51e8d07)
-16/07/2020 10:06:05 [Responder] New block received  (block_hash=7403b1d108ab3cf59b4786daa2d2bb80abbc782d26240325dde0dba7046d85cf, prev_block_hash=223bc920b1342ee6053dbc576236af0e24479cbbbc4804124076f82bf51e8d07)
-16/07/2020 10:06:05 [Watcher] List of breaches  (breaches={'a8871e1a03533d6bc5b96ffe9f22a850': 'a8871e1a03533d6bc5b96ffe9f22a850b134685ce51c5e97fdd20ee79215a07c'})
-16/07/2020 10:06:05 [Watcher] Breach found for locator  (locator=a8871e1a03533d6bc5b96ffe9f22a850, penalty_txid=02d59fb4d903e806d50c5dfa926ee6e97c58305e6f162268edec87b641f9b985, uuid=96ed3ef150aa8e7a1ccc338e91829fc2e65b07af)
-16/07/2020 10:06:05 [Watcher] Notifying responder and deleting appointment  (locator=a8871e1a03533d6bc5b96ffe9f22a850, penalty_txid=02d59fb4d903e806d50c5dfa926ee6e97c58305e6f162268edec87b641f9b985, uuid=96ed3ef150aa8e7a1ccc338e91829fc2e65b07af)
-16/07/2020 10:06:05 [Carrier] Pushing transaction to the network  (rawtx=020000000001017ca01592e70ed2fd975e1ce55c6834b150a8229ffe6fb9c56b3d53031a1e87a80000000000ffffffff0130ea052a01000000160014458301518e74b664587258bc306d414874f66dc002473044022001240cd80c3aef5a42059ded70b7e41534f1dc34a546ef63d81108b2c734e21802203d42adbdb9a3e14d32a24964fe21f7fd43644f696c0d3c46381b76dc661441f20121035dbe1504fc8bcad68eda6e44071b6167fc136abbc2a2464cbe9be68404af371f00000000, txid=02d59fb4d903e806d50c5dfa926ee6e97c58305e6f162268edec87b641f9b985)
-16/07/2020 10:06:05 [AppointmentsDBM] Adding tracker to Responder's db  (uuid=96ed3ef150aa8e7a1ccc338e91829fc2e65b07af)
-16/07/2020 10:06:05 [Responder] New tracker added  (dispute_txid=a8871e1a03533d6bc5b96ffe9f22a850b134685ce51c5e97fdd20ee79215a07c, penalty_txid=02d59fb4d903e806d50c5dfa926ee6e97c58305e6f162268edec87b641f9b985, user_id=027572e79dc664c0d954f6bfc6bd4bb35ae9a47ecd0825945bd8363f14b94cc295)
-16/07/2020 10:06:05 [AppointmentsDBM] Flagging appointment as triggered  (uuid=96ed3ef150aa8e7a1ccc338e91829fc2e65b07af)
+16/07/2020 10:45:31 [ChainMonitor] New block received via zmq  (block_hash=102bb19c2632a7ca605c66f822ddf6b1a40c547aa0e59a6840e10a4c0cc53eda)
+16/07/2020 10:45:31 [Responder] New block received  (block_hash=102bb19c2632a7ca605c66f822ddf6b1a40c547aa0e59a6840e10a4c0cc53eda, prev_block_hash=59381134592736c1c3f49f76c5171f2c6983e58d40f04501d09c7c23dc0daf6d)
+16/07/2020 10:45:31 [Watcher] New block received  (block_hash=102bb19c2632a7ca605c66f822ddf6b1a40c547aa0e59a6840e10a4c0cc53eda, prev_block_hash=59381134592736c1c3f49f76c5171f2c6983e58d40f04501d09c7c23dc0daf6d)
+16/07/2020 10:45:31 [Watcher] List of breaches  (breaches={'aa1f4f29cbfc63e08017f9040f6a971e': 'aa1f4f29cbfc63e08017f9040f6a971e712dbd9857a9603ddbd3774cd9b10327'})
+16/07/2020 10:45:31 [Watcher] Breach found for locator  (locator=aa1f4f29cbfc63e08017f9040f6a971e, penalty_txid=c904dd002ff2fbacfb7cfe28fb79d35503b9cc71602fffe37bf269e05e76e96a, uuid=0c5410bf95f5fbbd13d9eac8ecdd77e961a5f146)
+16/07/2020 10:45:31 [Watcher] Notifying responder and deleting appointment  (locator=aa1f4f29cbfc63e08017f9040f6a971e, penalty_txid=c904dd002ff2fbacfb7cfe28fb79d35503b9cc71602fffe37bf269e05e76e96a, uuid=0c5410bf95f5fbbd13d9eac8ecdd77e961a5f146)
+16/07/2020 10:45:31 [Carrier] Pushing transaction to the network  (rawtx=020000000001012703b1d94c77d3db3d60a95798bd2d711e976a0f04f91780e063fccb294f1faa0000000000ffffffff0130ea052a010000001600147f88b794a9df3526a0f6f8a2b43871623ecccf3f02473044022042f9f0462c269546a7df89aca94695f4728a57161d6acc8f80a2b1d94731257f02207d84cd445e782a200d7f4b4213528e56a3dd166d75aeeaf043fcfa61aea3049a012102506698a897c2ed3d63e0e670209fd525b2ae701afdc73a206e330f279e8fd1dc00000000, txid=c904dd002ff2fbacfb7cfe28fb79d35503b9cc71602fffe37bf269e05e76e96a)
+16/07/2020 10:45:31 [AppointmentsDBM] Adding tracker to Responder's db  (uuid=0c5410bf95f5fbbd13d9eac8ecdd77e961a5f146)
+16/07/2020 10:45:31 [Responder] New tracker added  (dispute_txid=aa1f4f29cbfc63e08017f9040f6a971e712dbd9857a9603ddbd3774cd9b10327, penalty_txid=c904dd002ff2fbacfb7cfe28fb79d35503b9cc71602fffe37bf269e05e76e96a, user_id=027572e79dc664c0d954f6bfc6bd4bb35ae9a47ecd0825945bd8363f14b94cc295)
+16/07/2020 10:45:31 [AppointmentsDBM] Flagging appointment as triggered  (uuid=0c5410bf95f5fbbd13d9eac8ecdd77e961a5f146)
 ```
 
-Great, the Eye of Satoshi wasn't distracted. In yhis example, the penalty transaction id is 02d59fb4d903e806d50c5dfa926ee6e97c58305e6f162268edec87b641f9b985. Let's see the state of the transaction:
+Great, the Eye of Satoshi wasn't distracted. In this example, the penalty transaction id is c904dd002ff2fbacfb7cfe28fb79d35503b9cc71602fffe37bf269e05e76e96a. Let's see the state of the transaction:
 
 ```
-bitcoin-cli gettransaction 02d59fb4d903e806d50c5dfa926ee6e97c58305e6f162268edec87b641f9b985
+bitcoin-cli gettransaction c904dd002ff2fbacfb7cfe28fb79d35503b9cc71602fffe37bf269e05e76e96a
 ```
 
 The output will indeed confirm that the transaction is known, but not yet confirmed:
@@ -274,15 +260,15 @@ The output will indeed confirm that the transaction is known, but not yet confir
   "fee": -0.00001000,
   "confirmations": 0,
   "trusted": true,
-  "txid": "02d59fb4d903e806d50c5dfa926ee6e97c58305e6f162268edec87b641f9b985",
+  "txid": "c904dd002ff2fbacfb7cfe28fb79d35503b9cc71602fffe37bf269e05e76e96a",
   "walletconflicts": [
   ],
-  "time": 1594893965,
-  "timereceived": 1594893965,
+  "time": 1594896331,
+  "timereceived": 1594896331,
   "bip125-replaceable": "no",
   "details": [
     {
-      "address": "bcrt1qgkpsz5vwwjmxgkrjtz7rqm2pfp60vmwqzqlxve",
+      "address": "bcrt1q07yt099fmu6jdg8klz3tgwr3vglvenel0ghv5n",
       "category": "send",
       "amount": -49.99998000,
       "label": "",
@@ -291,14 +277,14 @@ The output will indeed confirm that the transaction is known, but not yet confir
       "abandoned": false
     },
     {
-      "address": "bcrt1qgkpsz5vwwjmxgkrjtz7rqm2pfp60vmwqzqlxve",
+      "address": "bcrt1q07yt099fmu6jdg8klz3tgwr3vglvenel0ghv5n",
       "category": "receive",
       "amount": 49.99998000,
       "label": "",
       "vout": 0
     }
   ],
-  "hex": "020000000001017ca01592e70ed2fd975e1ce55c6834b150a8229ffe6fb9c56b3d53031a1e87a80000000000ffffffff0130ea052a01000000160014458301518e74b664587258bc306d414874f66dc002473044022001240cd80c3aef5a42059ded70b7e41534f1dc34a546ef63d81108b2c734e21802203d42adbdb9a3e14d32a24964fe21f7fd43644f696c0d3c46381b76dc661441f20121035dbe1504fc8bcad68eda6e44071b6167fc136abbc2a2464cbe9be68404af371f00000000"
+  "hex": "020000000001012703b1d94c77d3db3d60a95798bd2d711e976a0f04f91780e063fccb294f1faa0000000000ffffffff0130ea052a010000001600147f88b794a9df3526a0f6f8a2b43871623ecccf3f02473044022042f9f0462c269546a7df89aca94695f4728a57161d6acc8f80a2b1d94731257f02207d84cd445e782a200d7f4b4213528e56a3dd166d75aeeaf043fcfa61aea3049a012102506698a897c2ed3d63e0e670209fd525b2ae701afdc73a206e330f279e8fd1dc00000000"
 }
 ```
 
@@ -315,19 +301,19 @@ Now running the `gettransaction` command again should show something like this:
   "amount": 0.00000000,
   "fee": -0.00001000,
   "confirmations": 1,
-  "blockhash": "51cbc23f14a8b3cd74eb564e5b29304cbf2e819c90fc6175d34e29f2cbe2b1bc",
-  "blockheight": 204,
+  "blockhash": "12bb93a19bd1e64acd5f3c92bdabb94a428f1b2b6b468c3b850460124b038301",
+  "blockheight": 103,
   "blockindex": 1,
-  "blocktime": 1594894314,
-  "txid": "02d59fb4d903e806d50c5dfa926ee6e97c58305e6f162268edec87b641f9b985",
+  "blocktime": 1594896459,
+  "txid": "c904dd002ff2fbacfb7cfe28fb79d35503b9cc71602fffe37bf269e05e76e96a",
   "walletconflicts": [
   ],
-  "time": 1594893965,
-  "timereceived": 1594893965,
+  "time": 1594896331,
+  "timereceived": 1594896331,
   "bip125-replaceable": "no",
   "details": [
     {
-      "address": "bcrt1qgkpsz5vwwjmxgkrjtz7rqm2pfp60vmwqzqlxve",
+      "address": "bcrt1q07yt099fmu6jdg8klz3tgwr3vglvenel0ghv5n",
       "category": "send",
       "amount": -49.99998000,
       "label": "",
@@ -336,21 +322,22 @@ Now running the `gettransaction` command again should show something like this:
       "abandoned": false
     },
     {
-      "address": "bcrt1qgkpsz5vwwjmxgkrjtz7rqm2pfp60vmwqzqlxve",
+      "address": "bcrt1q07yt099fmu6jdg8klz3tgwr3vglvenel0ghv5n",
       "category": "receive",
       "amount": 49.99998000,
       "label": "",
       "vout": 0
     }
   ],
-  "hex": "020000000001017ca01592e70ed2fd975e1ce55c6834b150a8229ffe6fb9c56b3d53031a1e87a80000000000ffffffff0130ea052a01000000160014458301518e74b664587258bc306d414874f66dc002473044022001240cd80c3aef5a42059ded70b7e41534f1dc34a546ef63d81108b2c734e21802203d42adbdb9a3e14d32a24964fe21f7fd43644f696c0d3c46381b76dc661441f20121035dbe1504fc8bcad68eda6e44071b6167fc136abbc2a2464cbe9be68404af371f00000000"
+  "hex": "020000000001012703b1d94c77d3db3d60a95798bd2d711e976a0f04f91780e063fccb294f1faa0000000000ffffffff0130ea052a010000001600147f88b794a9df3526a0f6f8a2b43871623ecccf3f02473044022042f9f0462c269546a7df89aca94695f4728a57161d6acc8f80a2b1d94731257f02207d84cd445e782a200d7f4b4213528e56a3dd166d75aeeaf043fcfa61aea3049a012102506698a897c2ed3d63e0e670209fd525b2ae701afdc73a206e330f279e8fd1dc00000000"
 }
 ```
 
 And in fact, `teos.log` also confirms that TEOS is still following the progress:
 
 ```
-16/07/2020 10:11:54 [Watcher] New block received  (block_hash=51cbc23f14a8b3cd74eb564e5b29304cbf2e819c90fc6175d34e29f2cbe2b1bc, prev_block_hash=7403b1d108ab3cf59b4786daa2d2bb80abbc782d26240325dde0dba7046d85cf)
-16/07/2020 10:11:54 [Responder] New block received  (block_hash=51cbc23f14a8b3cd74eb564e5b29304cbf2e819c90fc6175d34e29f2cbe2b1bc, prev_block_hash=7403b1d108ab3cf59b4786daa2d2bb80abbc782d26240325dde0dba7046d85cf)
-16/07/2020 10:11:54 [Responder] Confirmation received for transaction  (tx=02d59fb4d903e806d50c5dfa926ee6e97c58305e6f162268edec87b641f9b985)
+16/07/2020 10:47:39 [ChainMonitor] New block received via zmq  (block_hash=12bb93a19bd1e64acd5f3c92bdabb94a428f1b2b6b468c3b850460124b038301)
+16/07/2020 10:47:39 [Watcher] New block received  (block_hash=12bb93a19bd1e64acd5f3c92bdabb94a428f1b2b6b468c3b850460124b038301, prev_block_hash=102bb19c2632a7ca605c66f822ddf6b1a40c547aa0e59a6840e10a4c0cc53eda)
+16/07/2020 10:47:39 [Responder] New block received  (block_hash=12bb93a19bd1e64acd5f3c92bdabb94a428f1b2b6b468c3b850460124b038301, prev_block_hash=102bb19c2632a7ca605c66f822ddf6b1a40c547aa0e59a6840e10a4c0cc53eda)
+16/07/2020 10:47:39 [Responder] Confirmation received for transaction  (tx=c904dd002ff2fbacfb7cfe28fb79d35503b9cc71602fffe37bf269e05e76e96a)
 ```
