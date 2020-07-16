@@ -27,7 +27,6 @@ getcontext().prec = 10
 
 
 def setup_node(bitcoin_cli):
-    # Check that the nodes is up and running (specially for circleci)
     while True:
         try:
             new_addr = bitcoin_cli.getnewaddress()
@@ -137,7 +136,7 @@ And you should be good to go. Run the script and it will create the transaction 
 python create_txs.py
 ```
 
-The script will output to the shell the json of a valid appointment data, and the hex-encoded commitment transaction that can be used to simulate a breach:
+The script will output to the shell the json of a valid appointment data and the hex-encoded commitment transaction that can be used to simulate a breach:
 
 ```
 Appointment data (saved to dummy_appointment_data.json):
@@ -178,7 +177,7 @@ If you're curious, you can also confirm that with the logs of `teosd` in `~/.teo
 
 ### Adding the appointment
 
-Run the following command to add the appointment we generated before (you might need to change the):
+Run the following command to add the appointment we generated before (you might need to change the path to the appointment data file):
 
 ```
 python -m cli.teos_cli add_appointment -f ./dummy_appointment_data.json
@@ -220,13 +219,14 @@ bitcoin-cli sendrawtransaction <commitment_tx>
 
 `bitcoind` will reply with a single line containing the 32 bytes (64 hexadecimal digits) of the transaction id that we just sent, which is now in the mempool.
 
-The transaction will never be confirmed until a block is mined. We need a valid address to use the `generatetoaddress` command, so let's generate one:
+The tower will only react to breaches that are seen in a block, and not in the mempool, therefore we need to mine a block including the commitment transaction. To do so, we first need an address to send the block subsidy to. We can create one using `generatetoaddress`:
 
 ```
 bitcoin-cli getnewaddress
 ```
 
 We will get one line, for example `bcrt1q64t54uhukp40y8zznu6jc3w5d7jzshlzf7kxer`, that we will refer to as `<my_address>` below. Let's then run the following command to generate a block:
+
 ```
 bitcoin-cli generatetoaddress 1 <my_address>
 ```
